@@ -138,7 +138,7 @@ export default function RevoBankPage() {
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
-                  href="#"
+                  href="https://milestone-4-valentinojuan79-1-production.up.railway.app/docs"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-1 hover:bg-emerald-300"
@@ -147,7 +147,7 @@ export default function RevoBankPage() {
                 </a>
 
                 <a
-                  href="#"
+                  href="https://github.com/Revou-FSSE-Oct25/milestone-4-valentinojuan79-1"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white/70 px-5 py-3 text-sm font-bold text-slate-950 shadow-sm backdrop-blur-xl transition hover:-translate-y-1 dark:border-white/10 dark:bg-white/[0.035] dark:text-white"
