@@ -1,3 +1,6 @@
+import Footer from "@/components/Footer";
+import MobileNav from "@/components/MobileNav";
+import Sidebar from "@/components/Sidebar";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -23,13 +26,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
-    >
-      <body className="min-h-full">
+  <html
+    lang="en"
+    className={`${inter.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
+  >
+    <body className="min-h-full bg-background text-foreground">
+      <Sidebar />
+      <MobileNav />
+
+      <div className="min-h-screen lg:pl-24">
         {children}
-      </body>
-    </html>
-  );
+        <Footer />
+      </div>
+    </body>
+  </html>
+);
 }
