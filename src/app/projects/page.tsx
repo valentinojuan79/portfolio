@@ -5,52 +5,151 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  CalendarDays,
   Gamepad2,
   Landmark,
   ShoppingBag,
   Wrench,
 } from "lucide-react";
+import {
+  SiJavascript,
+  SiNestjs,
+  SiHtml5,
+  SiNextdotjs,
+  SiPostgresql,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 
 const projects = [
-  {
-    title: "RevoFun",
-    slug: "revofun",
-    type: "Simple Web Game",
-    description:
-      "A simple interactive web game project built to practice frontend logic, user interaction, and responsive interface design.",
-    image: "/projects/revofun/revofun.webp",
-    icon: Gamepad2,
-    tech: ["HTML", "CSS", "JavaScript"],
-  },
-  {
-    title: "RevoShop",
-    slug: "revoshop",
-    type: "E-Commerce",
-    description:
-      "An e-commerce web project focused on product display, shopping flow, reusable UI components, and clean responsive layout.",
-    image: "/projects/revoshop/revoshop.png",
-    icon: ShoppingBag,
-    tech: ["React", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    title: "RevoBank",
-    slug: "revobank",
-    type: "Backend Logic",
-    description:
-      "A backend logic project that simulates banking operations, transaction flow, API structure, and data handling.",
-    image: "/projects/revobank/revobank.png",
-    icon: Landmark,
-    tech: ["TypeScript", "NestJS", "Postman"],
-  },
   {
     title: "Solvio",
     slug: "solvio",
     type: "Full-Stack Home Service App",
+    created: "March 2026",
     description:
-      "A full-stack home service application built with frontend and backend integration for managing service-based user needs.",
+      "A full-stack home service platform connecting customers, technicians, and administrators through booking workflows, multi-role dashboards, and payment integration.",
     image: "/projects/solvio/solvio.png",
     icon: Wrench,
-    tech: ["Next.js", "NestJS", "Supabase", "Tailwind CSS"],
+    tech: [
+      {
+        name: "Next.js",
+        icon: SiNextdotjs,
+        iconClassName: "text-black dark:text-white",
+      },
+      {
+        name: "NestJS",
+        icon: SiNestjs,
+        iconClassName: "text-[#E0234E] dark:text-white",
+      },
+      {
+        name: "React",
+        icon: SiReact,
+        iconClassName: "text-[#61DAFB] dark:text-white",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: SiTailwindcss,
+        iconClassName: "text-[#06B6D4] dark:text-white",
+      },
+      {
+        name: "PostgreSQL",
+        icon: SiPostgresql,
+        iconClassName: "text-[#4169E1] dark:text-white",
+      },
+      {
+        name: "TypeScript",
+        icon: SiTypescript,
+        iconClassName: "text-[#3178C6] dark:text-white",
+      },
+    ],
+  },
+  {
+    title: "RevoBank",
+    slug: "revobank",
+    type: "Backend Banking API",
+    created: "February 2026",
+    description:
+      "A banking REST API built to handle authentication, account management, deposits, withdrawals, transfers, database transactions, and API documentation.",
+    image: "/projects/revobank/revobank.png",
+    icon: Landmark,
+    tech: [
+      {
+        name: "NestJS",
+        icon: SiNestjs,
+        iconClassName: "text-[#E0234E] dark:text-white",
+      },
+      {
+        name: "TypeScript",
+        icon: SiTypescript,
+        iconClassName: "text-[#3178C6] dark:text-white",
+      },
+      {
+        name: "PostgreSQL",
+        icon: SiPostgresql,
+        iconClassName: "text-[#4169E1] dark:text-white",
+      },
+    ],
+  },
+  {
+    title: "RevoShop",
+    slug: "revoshop",
+    type: "E-Commerce Platform",
+    created: "January 2026",
+    description:
+      "A responsive e-commerce application featuring authentication, product discovery, persistent cart state, checkout workflows, and administrative product controls.",
+    image: "/projects/revoshop/revoshop.png",
+    icon: ShoppingBag,
+    tech: [
+      {
+        name: "Next.js",
+        icon: SiNextdotjs,
+        iconClassName: "text-black dark:text-white",
+      },
+      {
+        name: "React",
+        icon: SiReact,
+        iconClassName: "text-[#61DAFB] dark:text-white",
+      },
+      {
+        name: "TypeScript",
+        icon: SiTypescript,
+        iconClassName: "text-[#3178C6] dark:text-white",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: SiTailwindcss,
+        iconClassName: "text-[#06B6D4] dark:text-white",
+      },
+    ],
+  },
+  {
+    title: "RevoFun",
+    slug: "revofun",
+    type: "Simple Web Game",
+    created: "December 2025",
+    description:
+      "A responsive web-based gaming platform featuring Number Guessing, Rock Paper Scissors, and Speed Clicker with persistent leaderboard data.",
+    image: "/projects/revofun/revofun.webp",
+    icon: Gamepad2,
+    tech: [
+      {
+        name: "HTML5",
+        icon: SiHtml5,
+        iconClassName: "text-[#E34F26] dark:text-white",
+      },
+      {
+        name: "JavaScript",
+        icon: SiJavascript,
+        iconClassName: "text-[#F7DF1E] dark:text-white",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: SiTailwindcss,
+        iconClassName: "text-[#06B6D4] dark:text-white",
+      },
+    ],
   },
 ];
 
@@ -88,38 +187,41 @@ export default function ProjectsPage() {
                 practice, and
                 <br />
                 <motion.span
-                      initial={{ backgroundPosition: "0% 50%" }}
-                      animate={{ backgroundPosition: "100% 50%" }}
-                      transition={{
-                        duration: 4,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                        ease: "linear",
-                      }}
-                      className="inline-block bg-[linear-gradient(90deg,#059669,#0891b2,#10b981,#06b6d4)] bg-[length:300%_300%] bg-clip-text text-transparent dark:bg-[linear-gradient(90deg,#6ee7b7,#22d3ee,#a7f3d0,#67e8f9)]"
-                    >
-                      real execution.
-                    </motion.span>
+                  initial={{ backgroundPosition: "0% 50%" }}
+                  animate={{ backgroundPosition: "100% 50%" }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    ease: "linear",
+                  }}
+                  className="inline-block bg-[linear-gradient(90deg,#059669,#0891b2,#10b981,#06b6d4)] bg-[length:300%_300%] bg-clip-text text-transparent dark:bg-[linear-gradient(90deg,#6ee7b7,#22d3ee,#a7f3d0,#67e8f9)]"
+                >
+                  real execution.
+                </motion.span>
               </h1>
             </div>
 
             <p className="max-w-2xl text-lg leading-9 text-slate-600 dark:text-white/65">
               A collection of projects I built while learning full-stack
-              software engineering, from simple frontend games to backend logic
-              and full-stack applications.
+              software engineering, ordered from the most recent work to the
+              earliest.
             </p>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {projects.map((project, index) => {
-              const Icon = project.icon;
+              const ProjectIcon = project.icon;
 
               return (
                 <motion.article
                   key={project.slug}
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.15 + index * 0.08 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.15 + index * 0.08,
+                  }}
                   className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white/70 shadow-sm backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.035]"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-white/5">
@@ -132,7 +234,7 @@ export default function ProjectsPage() {
                     />
 
                     <div className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-emerald-600 shadow-sm backdrop-blur-xl dark:bg-black/40 dark:text-emerald-300">
-                      <Icon size={22} />
+                      <ProjectIcon size={22} />
                     </div>
                   </div>
 
@@ -146,6 +248,11 @@ export default function ProjectsPage() {
                         <h2 className="mt-2 font-display text-3xl font-black tracking-tight">
                           {project.title}
                         </h2>
+
+                        <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-white/45">
+                          <CalendarDays size={16} />
+                          <span>{project.created}</span>
+                        </div>
                       </div>
 
                       <Link
@@ -162,14 +269,21 @@ export default function ProjectsPage() {
                     </p>
 
                     <div className="mt-6 flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-300/20 dark:bg-emerald-300/5 dark:text-emerald-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                      {project.tech.map(
+                        ({ name, icon: TechIcon, iconClassName }) => (
+                          <div
+                            key={name}
+                            className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/60 px-3 py-2 text-xs font-semibold text-slate-700 transition group-hover:border-emerald-400/30 dark:border-white/10 dark:bg-white/[0.03] dark:text-white/65"
+                          >
+                            <TechIcon
+                              size={15}
+                              aria-hidden="true"
+                              className={iconClassName}
+                            />
+                            <span>{name}</span>
+                          </div>
+                        ),
+                      )}
                     </div>
 
                     <Link
