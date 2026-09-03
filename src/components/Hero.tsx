@@ -1,10 +1,13 @@
 "use client";
 
-import type React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import {
   SiExpress,
-  SiGithub,
   SiJavascript,
   SiNextdotjs,
   SiNodedotjs,
@@ -16,227 +19,312 @@ import {
 } from "react-icons/si";
 
 const technologies = [
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-  { name: "React", icon: SiReact, color: "#61DAFB" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-  { name: "Node.js", icon: SiNodedotjs, color: "#539E43" },
-  { name: "Express.js", icon: SiExpress, color: "#000000" },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "#336791" },
-  { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
-  { name: "GitHub", icon: SiGithub, color: "#181717" },
-];
-
-const projectPreviews = [
-  {
-    title: "Solvio",
-    type: "Home service web app",
-    image: "/home/solvio.webp",
-  },
-  {
-    title: "RevoShop",
-    type: "E-commerce web app",
-    image: "/home/revoshop.webp",
-  },
+  { name: "JavaScript", icon: SiJavascript },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "React", icon: SiReact },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "Tailwind CSS", icon: SiTailwindcss },
+  { name: "Node.js", icon: SiNodedotjs },
+  { name: "Express.js", icon: SiExpress },
+  { name: "PostgreSQL", icon: SiPostgresql },
+  { name: "Supabase", icon: SiSupabase },
 ];
 
 const stats = [
-  { value: "1+", label: "Years Building" },
-  { value: "4+", label: "Projects" },
-  { value: "50+", label: "Features" },
+  { value: "1+", label: "Years building software" },
+  { value: "4+", label: "Projects shipped end to end" },
+  { value: "50+", label: "Features designed and built" },
 ];
 
-export default function Hero() {
+const socials = [
+  { label: "GitHub", href: "https://github.com/valentinojuan79", icon: FaGithub },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/valentinojuan/",
+    icon: FaLinkedinIn,
+  },
+];
+
+const featuredProjects = [
+  {
+    index: "01",
+    title: "Solvio",
+    type: "Full-Stack Home Service App",
+    description:
+      "A booking platform connecting customers, technicians, and admins through secure multi-role dashboards, payments, and backend orchestration.",
+    image: "/home/solvio.webp",
+    href: "/projects/solvio",
+  },
+  {
+    index: "02",
+    title: "RevoBank",
+    type: "Backend Banking API",
+    description:
+      "A banking REST API handling authentication, account management, deposits, withdrawals, transfers, and database transactions.",
+    image: "/projects/revobank/revobank.png",
+    href: "/projects/revobank",
+  },
+];
+
+function SectionLabel({ index, text }: { index: string; text: string }) {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-slate-50 px-6 pb-36 pt-8 text-slate-950 dark:bg-[#06080f] dark:text-white sm:px-10 lg:h-[calc(100svh-56px)] lg:px-12 lg:py-4 lg:pl-20"
-    >
-      <div className="absolute inset-0 bg-slate-50 dark:bg-[#06080f]" />
+    <p className="text-sm uppercase tracking-[0.15em] text-foreground/70">
+      <span className="text-[var(--accent)]">{index}</span> — {text}
+    </p>
+  );
+}
 
-      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-emerald-400/20 blur-[120px] dark:bg-emerald-400/10" />
-      <div className="absolute left-1/2 -top-40 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-cyan-400/20 blur-[150px] dark:bg-cyan-400/10" />
-      <div className="absolute -bottom-48 -right-32 h-[32rem] w-[32rem] rounded-full bg-emerald-300/20 blur-[140px] dark:bg-emerald-300/10" />
+export default function Hero() {
+  const [isDark, setIsDark] = useState(true);
 
-      <div className="absolute right-24 top-20 hidden h-px w-72 rotate-12 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent lg:block" />
-      <div className="absolute bottom-20 left-40 hidden h-px w-72 -rotate-12 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent lg:block" />
+  useEffect(() => {
+    const check = () => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    };
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9 }}
-        className="relative z-10 mx-auto flex h-auto max-w-[1500px] flex-col justify-center lg:h-full"
+    check();
+
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributeFilter: ["class"] });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      {/* Hero — identity + heading + CTA, stats, and tech, filling one screen */}
+      <section
+        id="home"
+        className="relative flex min-h-screen flex-col justify-center px-6 pt-28 pb-10 sm:px-10 sm:pt-32 lg:px-16"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 lg:gap-14">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-5"
           >
-            <p className="mb-5 inline-flex rounded-full border border-emerald-400/40 bg-emerald-400/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.35em] text-emerald-600 dark:border-emerald-300/30 dark:bg-emerald-300/5 dark:text-emerald-300">
-              Full-Stack Software Engineer
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-foreground/5 ring-1 ring-[var(--hairline)] sm:h-20 sm:w-20">
+              <Image
+                src={isDark ? "/about/about-bw.png" : "/about/about.png"}
+                alt="Valentino Juan"
+                fill
+                priority
+                className="object-cover transition-opacity duration-500"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1 text-sm text-foreground/70">
+              <span className="text-foreground/85">
+                Full-Stack Software Engineer
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={12} />
+                Yogyakarta, Indonesia
+                <span className="text-foreground/35">·</span>
+                Open to junior roles
+              </span>
+            </div>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="max-w-4xl font-display text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl"
+          >
+            Hi, I&rsquo;m{" "}
+            <span className="font-accent font-bold text-[var(--accent)]">
+              Valentino Juan
+            </span>{" "}
+            — turning ideas into products people actually enjoy using.
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.18 }}
+          >
+            <p className="text-sm uppercase tracking-[0.15em] text-foreground/70">
+              Technologies
             </p>
 
-            <h1 className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl xl:text-7xl">
-              Hi, I&apos;m
-              <br />
-              <motion.span
-                initial={{ backgroundPosition: "0% 50%" }}
-                animate={{ backgroundPosition: "100% 50%" }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                  ease: "linear",
-                }}
-                className="inline-block bg-[linear-gradient(90deg,#059669,#0891b2,#10b981,#06b6d4)] bg-[length:300%_300%] bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(45,212,191,0.18)] dark:bg-[linear-gradient(90deg,#6ee7b7,#22d3ee,#a7f3d0,#67e8f9)]"
-              >
-                Valentino Juan.
-              </motion.span>
-            </h1>
+            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
+              {technologies.map(({ name, icon: Icon }) => (
+                <span
+                  key={name}
+                  className="group flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-[var(--accent)]"
+                >
+                  <Icon
+                    size={18}
+                    className="text-foreground/55 transition-colors group-hover:text-[var(--accent)]"
+                  />
+                  <span className="hover-line text-base">{name}</span>
+                </span>
+              ))}
+            </div>
+          </motion.div>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 dark:text-white/65 xl:text-lg">
-              Passionate about creating digital products that solve real problems through thoughtful design, clean code, and seamless user experiences across the full web stack.
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col items-start gap-8 border-t border-[var(--hairline)] pt-8 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <p className="max-w-lg leading-7 text-foreground/75">
+              Passionate about creating digital products that solve real
+              problems through thoughtful design, clean code, and seamless
+              user experiences across the full web stack.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
                 href="/projects"
-                className="rounded-2xl bg-emerald-400 px-7 py-3.5 font-semibold text-slate-950 shadow-lg shadow-emerald-400/20 transition hover:-translate-y-1 hover:bg-emerald-300"
+                className="inline-flex items-center gap-2 bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:opacity-80"
               >
                 View Projects
-              </a>
+              </Link>
 
-              <a
-                href="/about"
-                className="rounded-2xl border border-slate-200 bg-white/70 px-7 py-3.5 font-semibold text-slate-900 shadow-sm transition hover:-translate-y-1 hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:hover:border-emerald-300/40 dark:hover:text-emerald-300"
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 border border-[var(--hairline)] px-6 py-3 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                About Me
-              </a>
+                Get in Touch
+              </Link>
+
+              <div className="ml-1 flex items-center gap-2">
+                {socials.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="flex h-11 w-11 items-center justify-center border border-[var(--hairline)] text-foreground/75 transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <Icon size={15} />
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 36, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative mt-8 lg:mt-20"
-          >
-            <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-emerald-300/20 via-cyan-300/10 to-transparent blur-2xl dark:from-emerald-300/10 dark:via-cyan-300/5" />
+          {/* (00) — The record */}
+          <div className="border-y border-[var(--hairline)] py-8">
+            <SectionLabel index="(00)" text="The record" />
 
-            <div className="relative rounded-[2rem] border border-slate-200 bg-white/70 p-5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]">
-              <div className="mb-4 flex items-end justify-between gap-6">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-emerald-600 dark:text-emerald-300">
-                    Project Overview
+            <div className="mt-6 grid grid-cols-1 divide-y divide-[var(--hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {stats.map((item) => (
+                <div key={item.label} className="py-4 sm:px-8 sm:py-0 sm:first:pl-0">
+                  <p className="font-display text-3xl font-bold text-[var(--accent)] sm:text-4xl">
+                    {item.value}
                   </p>
-                  <h2 className="mt-2 font-display text-2xl font-bold xl:text-3xl">
-                    Selected work preview.
-                  </h2>
+                  <p className="mt-1.5 max-w-[16rem] text-sm text-foreground/70">
+                    {item.label}
+                  </p>
                 </div>
-
-                <a
-                  href="/projects"
-                  className="shrink-0 text-sm font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-300 dark:hover:text-emerald-200"
-                >
-                  View all →
-                </a>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {projectPreviews.map((project, index) => (
-                  <motion.article
-                    key={project.title}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.35 + index * 0.15 }}
-                    className="group rounded-3xl border border-slate-200 bg-white/80 p-3 shadow-sm transition hover:-translate-y-1 hover:border-emerald-400/60 dark:border-white/10 dark:bg-black/20 dark:hover:border-emerald-300/35 dark:hover:bg-white/[0.04]"
-                  >
-                    <div className="aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5">
-                      <img
-                        src={project.image}
-                        alt={`${project.title} preview`}
-                        className="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
-                      />
-                    </div>
-
-                    <div className="mt-3">
-                      <p className="text-xs font-bold text-emerald-600 dark:text-emerald-300">
-                        0{index + 1}
-                      </p>
-                      <h3 className="mt-1 font-display text-lg font-bold xl:text-xl">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-slate-500 dark:text-white/50">
-                        {project.type}
-                      </p>
-                    </div>
-                  </motion.article>
-                ))}
-              </div>
-
-              <div className="mt-4 grid grid-cols-3 gap-4">
-                {stats.map((item, index) => (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.65 + index * 0.1 }}
-                    className="rounded-2xl border border-slate-200 bg-white/80 p-3 text-center shadow-sm dark:border-white/10 dark:bg-black/20"
-                  >
-                    <p className="font-display text-2xl font-bold text-emerald-600 dark:text-emerald-300 xl:text-3xl">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-white/50 xl:text-sm">
-                      {item.label}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+              ))}
             </div>
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.75 }}
-          className="mt-20"
-        >
-          <div className="mb-4 flex items-center justify-center gap-5">
-            <div className="h-px w-20 bg-slate-200 dark:bg-white/10 sm:w-36" />
-            <p className="text-center text-xs font-bold uppercase tracking-[0.35em] text-emerald-600 dark:text-emerald-300">
-              Technologies That I Used
-            </p>
-            <div className="h-px w-20 bg-slate-200 dark:bg-white/10 sm:w-36" />
           </div>
 
-          <div className="mx-auto grid max-w-4xl grid-cols-5 justify-center gap-4 sm:grid-cols-10">
-            {technologies.map(({ name, icon: Icon, color }, index) => (
-              <motion.div
-                key={name}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.9 + index * 0.07 }}
-                className="group relative flex flex-col items-center"
-              >
-                <div className="flex h-14 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-white/70 shadow-sm backdrop-blur-md transition hover:-translate-y-1 hover:border-emerald-400 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-emerald-300/40">
-                  <Icon
-                    size={26}
-                    style={{ "--brand-color": color } as React.CSSProperties}
-                    className="text-[var(--brand-color)] transition duration-300 dark:text-white/70 dark:group-hover:text-emerald-300"
-                  />
+        </div>
+      </section>
+
+      {/* (01) — Featured projects, two up, with a link to the full list */}
+      <section className="border-t border-[var(--hairline)] px-6 py-20 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1500px]">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionLabel index="(01)" text="Featured work" />
+
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              View all projects
+              <ArrowUpRight
+                size={15}
+                className="transition group-hover:translate-x-1 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:gap-12">
+            {featuredProjects.map((project) => (
+              <Link key={project.title} href={project.href} className="group">
+                <div className="photo-frame overflow-hidden">
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
 
-                <span className="mt-2 text-[11px] font-semibold text-emerald-600 opacity-0 transition-all duration-300 group-hover:opacity-100 dark:text-emerald-300">
-                  {name}
-                </span>
-              </motion.div>
+                <div className="mt-5">
+                  <span className="text-sm text-[var(--accent)]">
+                    {project.index}
+                  </span>
+
+                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-1 text-xs uppercase tracking-[0.15em] text-foreground/70">
+                    {project.type}
+                  </p>
+
+                  <p className="mt-3 max-w-md leading-6 text-sm text-foreground/75">
+                    {project.description}
+                  </p>
+
+                  <span className="mt-4 inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-sm font-medium transition group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+                    View case study
+                    <ArrowUpRight
+                      size={14}
+                      className="transition group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
-    </section>
+        </div>
+      </section>
+
+      {/* (02) — Short contact teaser, full details live on /contact */}
+      <section className="border-t border-[var(--hairline)] px-6 py-20 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1500px]">
+          <SectionLabel index="(02)" text="Contact" />
+
+          <div className="mt-5 flex flex-col items-start gap-8 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="max-w-xl font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
+              Let&rsquo;s build something{" "}
+              <span className="font-accent font-bold text-[var(--accent)]">
+                useful.
+              </span>
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:valentinojuan46@gmail.com"
+                className="inline-flex items-center gap-2 bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:opacity-80"
+              >
+                <Mail size={15} />
+                valentinojuan46@gmail.com
+              </a>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 border border-[var(--hairline)] px-6 py-3 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Contact page
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

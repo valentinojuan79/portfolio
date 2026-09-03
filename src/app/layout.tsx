@@ -1,23 +1,11 @@
 import Footer from "@/components/Footer";
-import MobileNav from "@/components/MobileNav";
-import Sidebar from "@/components/Sidebar";
+import Navbar from "@/components/Navbar";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space",
-});
 
 export const metadata: Metadata = {
   title: "Valentino Juan | Full-Stack Software Engineer",
-  description: "Portfolio website of Valentino Juan",
+  description: "Projects website of Valentino Juan",
 };
 
 export default function RootLayout({
@@ -26,19 +14,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-  <html
-    lang="en"
-    className={`${inter.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
-  >
-    <body className="min-h-full bg-background text-foreground">
-      <Sidebar />
-      <MobileNav />
+    <html lang="en" className="dark h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full bg-background text-foreground">
+        <Navbar />
 
-      <div className="min-h-screen lg:pl-24">
-        {children}
-        <Footer />
-      </div>
-    </body>
-  </html>
-);
+        <div className="min-h-screen">
+          {children}
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
 }
