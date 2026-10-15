@@ -3,7 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+type Theme = "dark" | "light";
+let fallbackTheme: Theme = "dark";
+function readTheme(): Theme {
+  try { return localStorage.getItem("theme") === "light" ? "light" : "dark"; }
+  catch { return fallbackTheme; }
+}
+function subscribeTheme(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener("portfolio-theme", notify);
+  return () => { window.removeEventListener("storage", notify); window.removeEventListener("portfolio-theme", notify); };
+}
+function serverTheme(): Theme { return "dark"; }
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -14,135 +27,67 @@ const navItems = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return localStorage.getItem("theme") !== "light";
-  });
+  // A stable server snapshot keeps the first client render identical to SSR.
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [prevPathname, setPrevPathname] = useState(pathname);
+  const [previousPath, setPreviousPath] = useState(pathname);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    setMenuOpen(false);
-  }
+  if (pathname !== previousPath) { setPreviousPath(pathname); setMenuOpen(false); }
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
+  useEffect(() => { document.documentElement.classList.toggle("dark", theme === "dark"); }, [theme]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const content = document.getElementById("site-content");
+    document.body.style.overflow = "hidden";
+    if (content) content.inert = true;
+    firstMobileLinkRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") { setMenuOpen(false); return; }
+      if (event.key !== "Tab") return;
+      const controls = Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a, button') ?? []).filter(element => element.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    }
+    function onResize() { if (window.matchMedia("(min-width: 1024px)").matches) setMenuOpen(false); }
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      if (content) content.inert = false;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      menuButtonRef.current?.focus();
     };
   }, [menuOpen]);
 
   function toggleTheme() {
-    const nextTheme = !isDark;
-
-    setIsDark(nextTheme);
-    localStorage.setItem("theme", nextTheme ? "dark" : "light");
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    fallbackTheme = nextTheme;
+    try { localStorage.setItem("theme", nextTheme); } catch { /* Session-only theme when storage is unavailable. */ }
+    window.dispatchEvent(new Event("portfolio-theme"));
   }
 
   return (
-    <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-[var(--navbar-line)] bg-[var(--navbar-bg)]">
-        <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between px-6 sm:px-10 lg:px-16">
-          <Link
-            href="/"
-            className="font-display text-base font-bold uppercase tracking-wide transition-colors hover:text-[var(--accent)]"
-          >
-            Valentino Juan
-          </Link>
-
-          <div className="flex items-center gap-6">
-            <nav className="hidden items-center gap-6 lg:flex">
-              {navItems.map(({ label, href }) => {
-                const isActive =
-                  href === "/" ? pathname === "/" : pathname.startsWith(href);
-
-                return (
-                  <Link
-                    key={label}
-                    href={href}
-                    className={`relative py-1 text-xs uppercase tracking-wide transition-colors ${
-                      isActive
-                        ? "text-foreground"
-                        : "hover-line text-foreground/70 hover:text-[var(--accent)]"
-                    }`}
-                  >
-                    {label}
-                    {isActive && (
-                      <span className="absolute -bottom-0.5 left-0 h-px w-full bg-[var(--accent)]" />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Theme toggle"
-                className="flex h-7 w-7 items-center justify-center text-foreground/78 transition-colors hover:text-[var(--accent)]"
-              >
-                {isDark ? <Sun size={15} /> : <Moon size={15} />}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMenuOpen((v) => !v)}
-                aria-label="Toggle menu"
-                className="flex h-7 w-7 items-center justify-center text-foreground/70 transition hover:text-foreground lg:hidden"
-              >
-                {menuOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
-          </div>
+    <header className="site-header" ref={headerRef}>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <div className="site-nav-inner">
+        <Link href="/" className="site-brand" aria-label="Valentino Juan — home" onClick={() => setMenuOpen(false)}>
+          <svg viewBox="0 0 68 50" aria-hidden="true" className="vj-logo"><path fill="currentColor" d="M2 5h11l9 27 9-27h11L27 45H17Z"/><path fill="currentColor" d="M43 5h22v27c0 10-6 15-16 15h-7V37h6c5 0 7-2 7-7V15H43Z"/><path fill="#e17c55" d="M2 42h7v5H2Z"/></svg>
+        </Link>
+        <div className="site-nav-controls">
+          <nav aria-label="Main navigation" className="site-desktop-nav">{navItems.map(({label,href}) => <Link key={href} href={href} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}>{label}</Link>)}</nav>
+          <button type="button" onClick={toggleTheme} aria-label="Theme toggle" aria-pressed={theme === "light"} className="site-icon-button">{theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button>
+          <button ref={menuButtonRef} type="button" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="site-icon-button site-menu-button">{menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button>
         </div>
-      </header>
-
-      {/* Full-screen mobile menu */}
-      <div
-        className={`fixed inset-0 z-40 flex flex-col justify-center bg-background transition-opacity duration-300 lg:hidden ${
-          menuOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        <nav className="flex flex-col gap-1 px-8">
-          {navItems.map(({ label, href }, i) => {
-            const isActive =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
-
-            return (
-              <Link
-                key={label}
-                href={href}
-                className={`group border-b border-[var(--hairline)] py-5 transition hover:border-[var(--accent-line)] ${
-                  menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-                }`}
-                style={{
-                  transitionDelay: menuOpen ? `${i * 60}ms` : "0ms",
-                  transitionProperty: "transform, opacity",
-                  transitionDuration: "400ms",
-                }}
-              >
-                <span
-                  className={`font-display text-4xl uppercase tracking-tight transition-colors ${
-                    isActive
-                      ? "text-[var(--accent)]"
-                      : "text-foreground group-hover:text-[var(--accent)]"
-                  }`}
-                >
-                  {label}
-                </span>
-              </Link>
-            );
-          })}
-        </nav>
       </div>
-    </>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" className="site-mobile-nav" hidden={!menuOpen}>{navItems.map(({label,href}, index) => <Link ref={index === 0 ? firstMobileLinkRef : undefined} key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}><span>0{index + 1}</span>{label}</Link>)}<p>Valentino Juan / Yogyakarta, Indonesia</p></nav>
+    </header>
   );
 }

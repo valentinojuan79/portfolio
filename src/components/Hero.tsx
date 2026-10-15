@@ -1,22 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import {
-  SiExpress,
-  SiJavascript,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPostgresql,
-  SiReact,
-  SiSupabase,
-  SiTailwindcss,
-  SiTypescript,
-} from "react-icons/si";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { SiExpress, SiJavascript, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiSupabase, SiTailwindcss, SiTypescript } from "react-icons/si";
 
 const technologies = [
   { name: "JavaScript", icon: SiJavascript },
@@ -30,301 +15,61 @@ const technologies = [
   { name: "Supabase", icon: SiSupabase },
 ];
 
-const stats = [
-  { value: "1+", label: "Years building software" },
-  { value: "4+", label: "Projects shipped end to end" },
-  { value: "50+", label: "Features designed and built" },
+const selectedProjects = [
+  { name: "MamaBear", slug: "mamabear", image: "/projects/mamabear/mamabear-products.png", alt: "MamaBear product highlights in the team demo", description: "RevoU × MamaBear / Frontend Developer", date: "August–October 2026" },
+  { name: "Shark", slug: "prd-implementation", image: "/projects/prd-implementation/prd-2.png", alt: "SHARK product review and rating interface", description: "Product Requirement Document Implementation", date: "August 2026" },
+  { name: "Solvio", slug: "solvio", image: "/home/solvio.webp", alt: "Solvio home service platform", description: "Booking, role-based dashboards & payments", date: "March 2026" },
+  { name: "RevoBank", slug: "revobank", image: "/projects/revobank/revobank.png", alt: "RevoBank banking API documentation", description: "Authentication, accounts & transfers", date: "February 2026" },
+  { name: "RevoShop", slug: "revoshop", image: "/home/revoshop.webp", alt: "RevoShop e-commerce homepage", description: "Authentication, cart state & checkout", date: "January 2026" },
+  { name: "RevoFun", slug: "revofun", image: "/projects/revofun/revofun.webp", alt: "RevoFun web game platform", description: "Three web games & persistent leaderboards", date: "December 2025" },
 ];
 
-const socials = [
-  { label: "GitHub", href: "https://github.com/valentinojuan79", icon: FaGithub },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/valentinojuan/",
-    icon: FaLinkedinIn,
-  },
-];
-
-const featuredProjects = [
-  {
-    index: "01",
-    title: "Solvio",
-    type: "Full-Stack Home Service App",
-    description:
-      "A booking platform connecting customers, technicians, and admins through secure multi-role dashboards, payments, and backend orchestration.",
-    image: "/home/solvio.webp",
-    href: "/projects/solvio",
-  },
-  {
-    index: "02",
-    title: "RevoBank",
-    type: "Backend Banking API",
-    description:
-      "A banking REST API handling authentication, account management, deposits, withdrawals, transfers, and database transactions.",
-    image: "/projects/revobank/revobank.png",
-    href: "/projects/revobank",
-  },
-];
-
-function SectionLabel({ index, text }: { index: string; text: string }) {
-  return (
-    <p className="text-sm uppercase tracking-[0.15em] text-foreground/70">
-      <span className="text-[var(--accent)]">{index}</span> — {text}
-    </p>
-  );
+function ProjectLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} className="studio-link">{children}<ArrowUpRight size={19} aria-hidden="true" /></Link>;
 }
 
 export default function Hero() {
-  const [isDark, setIsDark] = useState(true);
-
-  useEffect(() => {
-    const check = () => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    };
-
-    check();
-
-    const observer = new MutationObserver(check);
-    observer.observe(document.documentElement, { attributeFilter: ["class"] });
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <>
-      {/* Hero — identity + heading + CTA, stats, and tech, filling one screen */}
-      <section
-        id="home"
-        className="relative flex min-h-screen flex-col justify-center px-6 pt-28 pb-10 sm:px-10 sm:pt-32 lg:px-16"
-      >
-        <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 lg:gap-14">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-5"
-          >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-foreground/5 ring-1 ring-[var(--hairline)] sm:h-20 sm:w-20">
-              <Image
-                src={isDark ? "/about/about-bw.png" : "/about/about.png"}
-                alt="Valentino Juan"
-                fill
-                priority
-                className="object-cover transition-opacity duration-500"
-              />
+    <div className="studio">
+      <section id="home" className="studio-hero" aria-labelledby="studio-name">
+        <div className="studio-wrap">
+          <div className="studio-topline"><span>Independent developer</span><span>Yogyakarta, Indonesia</span></div>
+          <div className="studio-hero-grid">
+            <div className="studio-hero-identity">
+              <h1 id="studio-name">Valentino<br /><span>Juan</span><span className="studio-name-dot" aria-hidden="true">.</span></h1>
+              <div className="studio-intro"><p>I’m Juan, a full-stack software engineer.<br />I build web interfaces and the systems behind them.</p><a href="#selected-work" className="studio-jump">Discover the work<ArrowDown size={19} aria-hidden="true" /></a></div>
             </div>
-
-            <div className="flex flex-col gap-1 text-sm text-foreground/70">
-              <span className="text-foreground/85">
-                Full-Stack Software Engineer
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin size={12} />
-                Yogyakarta, Indonesia
-                <span className="text-foreground/35">·</span>
-                Open to junior roles
-              </span>
-            </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="max-w-4xl font-display text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl"
-          >
-            Hi, I&rsquo;m{" "}
-            <span className="font-accent font-bold text-[var(--accent)]">
-              Valentino Juan
-            </span>{" "}
-            — turning ideas into products people actually enjoy using.
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-          >
-            <p className="text-sm uppercase tracking-[0.15em] text-foreground/70">
-              Technologies
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
-              {technologies.map(({ name, icon: Icon }) => (
-                <span
-                  key={name}
-                  className="group flex items-center gap-2.5 text-foreground/80 transition-colors hover:text-[var(--accent)]"
-                >
-                  <Icon
-                    size={18}
-                    className="text-foreground/55 transition-colors group-hover:text-[var(--accent)]"
-                  />
-                  <span className="hover-line text-base">{name}</span>
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col items-start gap-8 border-t border-[var(--hairline)] pt-8 sm:flex-row sm:items-end sm:justify-between"
-          >
-            <p className="max-w-lg leading-7 text-foreground/75">
-              Passionate about creating digital products that solve real
-              problems through thoughtful design, clean code, and seamless
-              user experiences across the full web stack.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:opacity-80"
-              >
-                View Projects
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-[var(--hairline)] px-6 py-3 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                Get in Touch
-              </Link>
-
-              <div className="ml-1 flex items-center gap-2">
-                {socials.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className="flex h-11 w-11 items-center justify-center border border-[var(--hairline)] text-foreground/75 transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <Icon size={15} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* (00) — The record */}
-          <div className="border-y border-[var(--hairline)] py-8">
-            <SectionLabel index="(00)" text="The record" />
-
-            <div className="mt-6 grid grid-cols-1 divide-y divide-[var(--hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {stats.map((item) => (
-                <div key={item.label} className="py-4 sm:px-8 sm:py-0 sm:first:pl-0">
-                  <p className="font-display text-3xl font-bold text-[var(--accent)] sm:text-4xl">
-                    {item.value}
-                  </p>
-                  <p className="mt-1.5 max-w-[16rem] text-sm text-foreground/70">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <figure className="studio-hero-project">
+              <Link href="/projects/solvio" className="studio-hero-project-image" aria-label="Explore Solvio, a full-stack home service platform"><Image src="/home/solvio.webp" alt="Solvio home service platform landing page" width={1895} height={938} priority sizes="(max-width: 700px) 90vw, 38vw" /></Link>
+              <figcaption><div><span>Featured work / 01</span><p>Solvio</p></div><Link href="/projects/solvio" aria-label="View Solvio case study"><ArrowUpRight size={40} strokeWidth={1.5} aria-hidden="true" /></Link></figcaption>
+            </figure>
           </div>
-
+          <div className="studio-hero-tech">
+            <p>Tech stack</p>
+            <ul aria-label="Technologies">{technologies.map(({ name, icon: Icon }) => <li key={name}><Icon size={18} aria-hidden="true" /><span>{name}</span></li>)}</ul>
+          </div>
+          <div className="studio-hero-footer"><p>Frontend focus. Full-stack perspective.</p><p><span className="studio-status-dot" aria-hidden="true" />Open to junior roles</p><ProjectLink href="/contact">Get in touch</ProjectLink></div>
         </div>
       </section>
 
-      {/* (01) — Featured projects, two up, with a link to the full list */}
-      <section className="border-t border-[var(--hairline)] px-6 py-20 sm:px-10 lg:px-16">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionLabel index="(01)" text="Featured work" />
-
-            <Link
-              href="/projects"
-              className="group inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              View all projects
-              <ArrowUpRight
-                size={15}
-                className="transition group-hover:translate-x-1 group-hover:-translate-y-0.5"
-              />
+      <section id="selected-work" className="studio-work studio-wrap" aria-labelledby="studio-work-title">
+        <div className="studio-section-title"><h2 id="studio-work-title">Selected projects<span> / 01—06</span></h2><ProjectLink href="/projects">All projects</ProjectLink></div>
+        <div className="studio-archive studio-selected-list" aria-label="Selected projects">
+          {selectedProjects.map((project, index) => (
+            <Link key={project.slug} href={"/projects/" + project.slug} className="studio-archive-row">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <Image src={project.image} alt={project.alt} width={320} height={180} sizes="(max-width: 700px) 60px, 110px" />
+              <div><h3>{project.name}</h3><p>{project.description}</p></div>
+              <span className="studio-archive-date">{project.date}</span>
+              <ArrowUpRight size={28} aria-hidden="true" />
             </Link>
-          </div>
-
-          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:gap-12">
-            {featuredProjects.map((project) => (
-              <Link key={project.title} href={project.href} className="group">
-                <div className="photo-frame overflow-hidden">
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} preview`}
-                      className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <span className="text-sm text-[var(--accent)]">
-                    {project.index}
-                  </span>
-
-                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-1 text-xs uppercase tracking-[0.15em] text-foreground/70">
-                    {project.type}
-                  </p>
-
-                  <p className="mt-3 max-w-md leading-6 text-sm text-foreground/75">
-                    {project.description}
-                  </p>
-
-                  <span className="mt-4 inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-sm font-medium transition group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
-                    View case study
-                    <ArrowUpRight
-                      size={14}
-                      className="transition group-hover:translate-x-1 group-hover:-translate-y-0.5"
-                    />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* (02) — Short contact teaser, full details live on /contact */}
-      <section className="border-t border-[var(--hairline)] px-6 py-20 sm:px-10 lg:px-16">
-        <div className="mx-auto max-w-[1500px]">
-          <SectionLabel index="(02)" text="Contact" />
+      <section className="studio-personal" aria-labelledby="studio-about-title"><div className="studio-wrap studio-personal-grid"><div className="studio-personal-label"><span>The person behind the work</span><figure><Image src="/about/about.png" alt="Valentino Juan" width={300} height={360} sizes="(max-width: 700px) 120px, 180px" /></figure><p>Valentino Juan<br />Yogyakarta, Indonesia</p></div><div><h2 id="studio-about-title">A non-technical start.<br /><em>A curiosity that stayed.</em></h2><p className="studio-body">I came to software engineering through curiosity about how digital products are built. Through RevoU, I learned to connect interfaces, backend logic, databases, and deployment. I’m continuing that work through web projects, with a focus on frontend development.</p><div className="studio-personal-links"><ProjectLink href="/about">More about me</ProjectLink><a href="/cv/Valentino-Juan-CV.pdf" download className="studio-link">Download CV<ArrowDown size={19} aria-hidden="true" /></a></div><details className="studio-record"><summary>Tools &amp; the record<span aria-hidden="true">+</span></summary><p>{technologies.map(technology => technology.name).join(" / ")}</p><ul><li>1+ years building software</li><li>4+ projects shipped end to end</li><li>50+ features designed and built</li></ul></details></div></div></section>
 
-          <div className="mt-5 flex flex-col items-start gap-8 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="max-w-xl font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
-              Let&rsquo;s build something{" "}
-              <span className="font-accent font-bold text-[var(--accent)]">
-                useful.
-              </span>
-            </h2>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:valentinojuan46@gmail.com"
-                className="inline-flex items-center gap-2 bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:opacity-80"
-              >
-                <Mail size={15} />
-                valentinojuan46@gmail.com
-              </a>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-[var(--hairline)] px-6 py-3 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                Contact page
-                <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+      <section className="studio-contact" aria-labelledby="studio-contact-title"><div className="studio-wrap"><div className="studio-contact-top"><p>Have a role or a project in mind?</p><span>Junior roles / Collaborations / Web projects</span></div><h2 id="studio-contact-title"><Link href="/contact">Let’s talk<ArrowUpRight aria-hidden="true" strokeWidth={1.3} /></Link></h2><div className="studio-contact-bottom"><a href="mailto:valentinojuan46@gmail.com">valentinojuan46@gmail.com</a><div><ProjectLink href="/contact">Send a message</ProjectLink><a href="https://github.com/valentinojuan79" target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={16} aria-hidden="true" /></a><a href="https://www.linkedin.com/in/valentinojuan/" target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight size={16} aria-hidden="true" /></a></div></div></div></section>
+    </div>
   );
 }

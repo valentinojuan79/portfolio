@@ -23,14 +23,14 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="min-h-full bg-background text-foreground">
         <Navbar />
 
-        <div className="min-h-screen">
+        <div id="site-content" className="min-h-screen">
           {children}
           <Footer />
         </div>
