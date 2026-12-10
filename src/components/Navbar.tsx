@@ -58,6 +58,11 @@ export default function Navbar() {
     () => false
   );
 
+  // Completely hide professional navbar on /after-hours (uses its own custom floating bar)
+  if (pathname.startsWith("/after-hours")) {
+    return null;
+  }
+
   const mobileDrawerPortal = isClient
     ? createPortal(
           <AnimatePresence>
@@ -98,48 +103,63 @@ export default function Navbar() {
                 </div>
 
                 {/* Main Condensed Editorial Navigation Rows */}
-                <div className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-7">
+                <div className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-6">
                   <nav aria-label="Mobile navigation" className="flex flex-col">
-                    {[{ label: "HOME", href: "/" }, ...navItems].map(
-                      (item, idx) => {
-                        const isActive =
-                          item.href === "/"
-                            ? pathname === "/"
-                            : pathname.startsWith(item.href);
-                        return (
-                          <motion.div
-                            key={item.href}
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 8 }}
-                            transition={{
-                              duration: 0.35,
-                              delay: 0.05 + idx * 0.05,
-                              ease: CINEMA_EASE,
-                            }}
+                    {[
+                      { label: "HOME", href: "/", badge: null },
+                      ...navItems.map((n) => ({ ...n, badge: null })),
+                      {
+                        label: "AFTER HOURS",
+                        href: "/after-hours",
+                        badge: "PERSONAL",
+                      },
+                    ].map((item, idx) => {
+                      const isActive =
+                        item.href === "/"
+                          ? pathname === "/"
+                          : pathname.startsWith(item.href);
+                      return (
+                        <motion.div
+                          key={item.href}
+                          initial={{ opacity: 0, y: 16 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 8 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: 0.05 + idx * 0.045,
+                            ease: CINEMA_EASE,
+                          }}
+                        >
+                          <Link
+                            href={item.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="flex items-baseline justify-between gap-3 border-b border-white/10 py-4"
                           >
-                            <Link
-                              href={item.href}
-                              onClick={() => setMenuOpen(false)}
-                              className="flex items-baseline justify-between border-b border-white/10 py-5"
-                            >
+                            <span className="inline-flex flex-wrap items-baseline gap-2.5">
                               <span
-                                className={`font-display text-5xl leading-none tracking-[0.01em] uppercase transition-colors ${
+                                className={`font-display text-[2.75rem] leading-none tracking-[0.01em] uppercase transition-colors ${
                                   isActive
                                     ? "text-vermilion"
-                                    : "text-ivory active:text-vermilion"
+                                    : item.badge
+                                      ? "text-[#f4d8c8] active:text-vermilion"
+                                      : "text-ivory active:text-vermilion"
                                 }`}
                               >
                                 {item.label}
                               </span>
-                              <span className="font-mono text-xs tracking-[0.1em] text-muted">
-                                0{idx + 1}
-                              </span>
-                            </Link>
-                          </motion.div>
-                        );
-                      }
-                    )}
+                              {item.badge && (
+                                <span className="rounded-full border border-[#f4d8c8]/25 bg-[#f4d8c8]/[0.06] px-2 py-0.5 font-serif text-[10px] tracking-[0.08em] text-[#f4d8c8]/85 italic uppercase">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </span>
+                            <span className="shrink-0 font-mono text-xs tracking-[0.1em] text-muted">
+                              0{idx + 1}
+                            </span>
+                          </Link>
+                        </motion.div>
+                      );
+                    })}
                   </nav>
 
                   {/* Glassmorphic CV Pill + Minimal Bottom Footer */}
@@ -269,6 +289,31 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-px bg-white/15"
+              />
+
+              <Link
+                href="/after-hours"
+                aria-current={
+                  pathname.startsWith("/after-hours") ? "page" : undefined
+                }
+                className={`inline-flex items-center gap-1.5 font-serif text-[14px] tracking-[0.02em] italic transition-colors duration-200 ${
+                  pathname.startsWith("/after-hours")
+                    ? "text-ivory"
+                    : "text-[#f4d8c8]/80 hover:text-[#ff5733]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="text-[10px] not-italic text-[#ff5733]/90"
+                >
+                  ✦
+                </span>
+                <span>After Hours</span>
+              </Link>
             </nav>
 
             <Magnetic strength={6}>

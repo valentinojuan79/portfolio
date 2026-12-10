@@ -13,6 +13,11 @@ export default function Footer() {
   const showCurtain = pathname !== "/contact";
   const [emailCopied, setEmailCopied] = useState(false);
 
+  // Completely hide professional footer on /after-hours (uses its own relaxed personal footer)
+  if (pathname.startsWith("/after-hours")) {
+    return null;
+  }
+
   async function handleCopyInlineEmail() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);

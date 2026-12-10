@@ -157,12 +157,42 @@ dialog.exhibition-lightbox::backdrop {
   animation: scrollDotGlide 2.1s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
 
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.32);
+  transition: transform 0.25s ease;
+}
+
+.eq-active .eq-bar-1 {
+  animation: eqPulse 0.78s ease-in-out infinite;
+}
+
+.eq-active .eq-bar-2 {
+  animation: eqPulse 0.62s ease-in-out 0.16s infinite;
+}
+
+.eq-active .eq-bar-3 {
+  animation: eqPulse 0.86s ease-in-out 0.3s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .pulse-dot,
-  .scroll-dot-glide {
+  .scroll-dot-glide,
+  .eq-active .eq-bar-1,
+  .eq-active .eq-bar-2,
+  .eq-active .eq-bar-3 {
     animation: none;
   }
 }

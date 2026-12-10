@@ -264,6 +264,25 @@ export default function AboutPage() {
             </div>
           </div>
         </ScrollReveal>
+
+        {/* Minimal Cross-Link to Personal Space */}
+        <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20">
+          <Link
+            href="/after-hours"
+            className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-muted transition-colors duration-200 hover:text-ivory"
+          >
+            <span>Off the clock?</span>
+            <span className="font-serif text-[15px] tracking-[0.01em] text-[#f4d8c8]/85 italic transition-colors duration-200 group-hover:text-vermilion">
+              Visit After Hours
+            </span>
+            <ArrowUpRight
+              size={14}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-vermilion"
+            />
+          </Link>
+        </div>
       </div>
     </main>
   );
