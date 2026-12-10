@@ -165,6 +165,6 @@ export default function PrdImplementationPage() {
     details={projectDetails} links={[{ href: "https://shark-prd-implementation.vercel.app", label: "Live Demo" }, { href: "https://github.com/khankhanfauzan/shark-prd-implementation", label: "GitHub Repository" }, { href: "https://shark-prd-implementation.onrender.com/api/docs", label: "API Docs (Swagger)" }]}
     hero={screenshots[0]} screenshots={screenshots} summary={summary}
     scope={[{ title: "Frontend scope", items: achievements }]} stacks={[{ title: "Frontend", items: frontendStack }, { title: "Backend", items: backendStack }]} methods={methods} tooling={tooling} problems={problems} squad={squad}
-    next={{ name: "RevoBank", href: "/projects/revobank" }}
+    next={{ name: "Solvio", href: "/projects/solvio" }}
   />;
 }

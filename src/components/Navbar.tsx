@@ -2,92 +2,181 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-type Theme = "dark" | "light";
-let fallbackTheme: Theme = "dark";
-function readTheme(): Theme {
-  try { return localStorage.getItem("theme") === "light" ? "light" : "dark"; }
-  catch { return fallbackTheme; }
-}
-function subscribeTheme(notify: () => void) {
-  window.addEventListener("storage", notify);
-  window.addEventListener("portfolio-theme", notify);
-  return () => { window.removeEventListener("storage", notify); window.removeEventListener("portfolio-theme", notify); };
-}
-function serverTheme(): Theme { return "dark"; }
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CINEMA_EASE, Magnetic } from "./MotionPrimitives";
+import { PROFILE } from "@/data/projects";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact", href: "/contact" },
+  { label: "WORK", href: "/projects" },
+  { label: "ABOUT", href: "/about" },
+  { label: "CONTACT", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  // A stable server snapshot keeps the first client render identical to SSR.
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [previousPath, setPreviousPath] = useState(pathname);
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+  const [prevPath, setPrevPath] = useState(pathname);
 
-  if (pathname !== previousPath) { setPreviousPath(pathname); setMenuOpen(false); }
+  if (pathname !== prevPath) {
+    setPrevPath(pathname);
+    setMenuOpen(false);
+  }
 
-  useEffect(() => { document.documentElement.classList.toggle("dark", theme === "dark"); }, [theme]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    const content = document.getElementById("site-content");
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    if (content) content.inert = true;
-    firstMobileLinkRef.current?.focus();
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") { setMenuOpen(false); return; }
-      if (event.key !== "Tab") return;
-      const controls = Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a, button') ?? []).filter(element => element.getClientRects().length > 0);
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    }
-    function onResize() { if (window.matchMedia("(min-width: 1024px)").matches) setMenuOpen(false); }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", onResize);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      if (content) content.inert = false;
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", onResize);
-      menuButtonRef.current?.focus();
     };
   }, [menuOpen]);
 
-  function toggleTheme() {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    fallbackTheme = nextTheme;
-    try { localStorage.setItem("theme", nextTheme); } catch { /* Session-only theme when storage is unavailable. */ }
-    window.dispatchEvent(new Event("portfolio-theme"));
-  }
-
   return (
-    <header className="site-header" ref={headerRef}>
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <div className="site-nav-inner">
-        <Link href="/" className="site-brand" aria-label="Valentino Juan — home" onClick={() => setMenuOpen(false)}>
-          <svg viewBox="0 0 68 50" aria-hidden="true" className="vj-logo"><path fill="currentColor" d="M2 5h11l9 27 9-27h11L27 45H17Z"/><path fill="currentColor" d="M43 5h22v27c0 10-6 15-16 15h-7V37h6c5 0 7-2 7-7V15H43Z"/><path fill="#e17c55" d="M2 42h7v5H2Z"/></svg>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        scrolled || menuOpen
+          ? "border-b border-hairline bg-obsidian/85 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
+        {/* Left: Pulsing Vermilion Dot + Mono Identity */}
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.11em] text-ivory uppercase transition-opacity duration-200 hover:opacity-75"
+        >
+          <span
+            className="pulse-dot inline-block h-2 w-2 rounded-full bg-vermilion"
+            aria-hidden="true"
+          />
+          <span>JUAN</span>
+          <span className="text-muted">/</span>
+          <span className="hidden text-muted sm:inline">
+            {PROFILE.status}
+          </span>
         </Link>
-        <div className="site-nav-controls">
-          <nav aria-label="Main navigation" className="site-desktop-nav">{navItems.map(({label,href}) => <Link key={href} href={href} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}>{label}</Link>)}</nav>
-          <button type="button" onClick={toggleTheme} aria-label="Theme toggle" aria-pressed={theme === "light"} className="site-icon-button">{theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button>
-          <button ref={menuButtonRef} type="button" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="site-icon-button site-menu-button">{menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button>
+
+        {/* Right: Desktop Nav + Outlined CV Pill */}
+        <div className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Primary navigation" className="flex items-center gap-7">
+            {navItems.map((item) => {
+              const isActive = pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`font-mono text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 ${
+                    isActive
+                      ? "text-vermilion"
+                      : "text-ivory/80 hover:text-ivory"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <Magnetic strength={6}>
+            <a
+              href={PROFILE.cvPath}
+              download
+              className="group inline-flex items-center gap-1.5 rounded-full border border-hairline-strong px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-ivory uppercase transition-colors duration-200 hover:border-ivory hover:bg-ivory hover:text-obsidian"
+            >
+              <span>CV</span>
+              <ArrowUpRight
+                size={13}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </Magnetic>
         </div>
+
+        {/* Mobile Menu Trigger */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-ivory md:hidden"
+        >
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </div>
-      <nav id="mobile-navigation" aria-label="Mobile navigation" className="site-mobile-nav" hidden={!menuOpen}>{navItems.map(({label,href}, index) => <Link ref={index === 0 ? firstMobileLinkRef : undefined} key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}><span>0{index + 1}</span>{label}</Link>)}<p>Valentino Juan / Yogyakarta, Indonesia</p></nav>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3, ease: CINEMA_EASE }}
+            className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col justify-between bg-obsidian px-6 py-10 md:hidden"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col">
+              {[{ label: "HOME", href: "/" }, ...navItems].map((item, idx) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-baseline justify-between border-b border-hairline py-5"
+                  >
+                    <span
+                      className={`font-display text-5xl tracking-[0.01em] uppercase ${
+                        isActive ? "text-vermilion" : "text-ivory"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-xs text-muted">
+                      0{idx + 1}
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center justify-between pt-6">
+              <a
+                href={PROFILE.cvPath}
+                download
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center gap-2 rounded-full bg-vermilion px-5 py-3 font-mono text-xs tracking-[0.1em] text-ivory uppercase"
+              >
+                <span>DOWNLOAD CV</span>
+                <ArrowUpRight size={14} strokeWidth={2} />
+              </a>
+              <span className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
+                YOGYAKARTA, ID
+              </span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

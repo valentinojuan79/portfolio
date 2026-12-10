@@ -1,43 +1,37 @@
 "use client";
 
 import emailjs from "@emailjs/browser";
-
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import {
+  GiantMagneticCopyButton,
+  Magnetic,
+  MaskedLine,
+  ScrollReveal,
+} from "@/components/MotionPrimitives";
+import { PROFILE } from "@/data/projects";
 
 const contacts = [
   {
     label: "Email",
-    value: "valentinojuan46@gmail.com",
-    href: "mailto:valentinojuan46@gmail.com",
-    icon: Mail,
+    value: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
   },
   {
     label: "Location",
-    value: "Yogyakarta, Indonesia",
+    value: PROFILE.locationFull,
     href: "#",
-    icon: MapPin,
   },
   {
     label: "WhatsApp",
     value: "Chat on WhatsApp",
-    href: "https://wa.me/6285157443845?text=Hi%20Juan,%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect.",
-    icon: MessageCircle,
+    href: PROFILE.whatsapp,
   },
 ];
 
 const socials = [
-  {
-    label: "GitHub",
-    href: "https://github.com/valentinojuan79",
-    icon: FaGithub,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/valentinojuan/",
-    icon: FaLinkedinIn,
-  },
+  { label: "GitHub", href: PROFILE.github },
+  { label: "LinkedIn", href: PROFILE.linkedin },
 ];
 
 export default function ContactPage() {
@@ -87,9 +81,204 @@ export default function ContactPage() {
   };
 
   return (
-    <main id="main-content" className="contact-page">
-      <header className="page-heading"><div className="studio-wrap"><p className="page-kicker">An open conversation</p><div className="page-heading-grid"><h1>Let’s talk<span>.</span></h1><p>I’m open to junior software engineering roles, collaboration opportunities, and meaningful web development projects.</p></div></div></header>
-      <div className="studio-wrap"><a className="contact-email" href="mailto:valentinojuan46@gmail.com"><span>valentinojuan46@gmail.com</span><ArrowUpRight aria-hidden="true"/></a><div className="contact-layout"><aside className="contact-directory"><p className="page-kicker">Find me here</p>{contacts.map(contact=><div className="contact-directory-item" key={contact.label}><p>{contact.label}</p>{contact.href === "#" ? <span>{contact.value}</span> : <a href={contact.href} target={contact.href.startsWith("http") ? "_blank" : undefined} rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}>{contact.value}<ArrowUpRight size={16} aria-hidden="true"/></a>}</div>)}<div className="contact-socials">{socials.map(social=><a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="studio-link">{social.label}<ArrowUpRight size={17} aria-hidden="true"/></a>)}</div><p className="contact-note">Based in Yogyakarta, Indonesia.<br />Open to junior roles and collaborations.</p></aside><section className="contact-form-section" aria-labelledby="message-title"><p className="page-kicker">Or write directly</p><h2 id="message-title">Send a message</h2><p>Tell me about your project or opportunity.</p><div aria-live="polite">{status === "success" && <p className="form-feedback form-success" role="status">Message sent successfully. I’ll get back to you soon.</p>}{status === "error" && <p className="form-feedback form-error" role="alert">Please fill all fields correctly, or try again later.</p>}</div><form onSubmit={sendEmail} className="contact-form" aria-busy={loading}><div className="contact-form-row"><div><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" type="text" autoComplete="name" required value={form.name} onChange={event=>setForm({...form,name:event.target.value})} placeholder="Your name"/></div><div><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={event=>setForm({...form,email:event.target.value})} placeholder="your@email.com"/></div></div><div><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows={6} required value={form.message} onChange={event=>setForm({...form,message:event.target.value})} placeholder="What do you have in mind?"/></div><button type="submit" disabled={loading}>{loading ? "Sending…" : "Send message"}<ArrowUpRight size={20} aria-hidden="true"/></button></form></section></div></div>
+    <main id="main-content" className="bg-obsidian text-ivory">
+      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-24 sm:px-8 sm:pt-32 lg:px-10 lg:pt-36 lg:pb-32">
+        {/* Header */}
+        <header className="flex flex-col items-start justify-between gap-8 border-b border-hairline pb-14 lg:flex-row lg:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
+              <span
+                className="pulse-dot inline-block h-2 w-2 rounded-full bg-vermilion"
+                aria-hidden="true"
+              />
+              <span>{PROFILE.status}</span>
+            </div>
+
+            <h1 className="mt-4 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.85] tracking-[0.01em] text-ivory uppercase">
+              <MaskedLine>LET&apos;S TALK</MaskedLine>
+            </h1>
+          </div>
+
+          <GiantMagneticCopyButton email={PROFILE.email} size="md" />
+        </header>
+
+        {/* Directory + Form Split */}
+        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          <ScrollReveal className="lg:col-span-5">
+            <p className="text-base leading-[1.78] text-muted sm:text-lg">
+              I&apos;m open to junior software engineering roles, collaboration
+              opportunities, and meaningful web development projects.
+            </p>
+
+            <dl className="mt-10 divide-y divide-hairline border-y border-hairline">
+              {contacts.map((contact) => (
+                <div key={contact.label} className="py-5">
+                  <dt className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
+                    {contact.label}
+                  </dt>
+                  <dd className="mt-1.5 text-sm font-medium text-ivory">
+                    {contact.href === "#" ? (
+                      contact.value
+                    ) : (
+                      <a
+                        href={contact.href}
+                        target={
+                          contact.href.startsWith("http") ? "_blank" : undefined
+                        }
+                        rel={
+                          contact.href.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="group inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-vermilion"
+                      >
+                        <span className="break-all">{contact.value}</span>
+                        <ArrowUpRight
+                          size={14}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-vermilion"
+                        />
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 flex items-center gap-6 font-mono text-xs tracking-[0.1em] text-muted uppercase">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-ivory"
+                >
+                  <span>{social.label}</span>
+                  <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.08} className="lg:col-span-7">
+            <h2 className="font-display text-4xl leading-none tracking-[0.01em] text-ivory uppercase sm:text-5xl">
+              SEND A MESSAGE
+            </h2>
+
+            <div aria-live="polite">
+              {status === "success" && (
+                <p
+                  role="status"
+                  className="mt-5 rounded-xl border border-hairline-strong bg-surface px-4 py-3.5 text-sm text-ivory"
+                >
+                  Message sent successfully. I&apos;ll get back to you soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="mt-5 rounded-xl border border-vermilion/60 bg-surface px-4 py-3.5 text-sm text-vermilion"
+                >
+                  Please fill all fields correctly, or try again later.
+                </p>
+              )}
+            </div>
+
+            <form
+              onSubmit={sendEmail}
+              className="mt-7 space-y-5"
+              aria-busy={loading}
+            >
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[11px] tracking-[0.1em] text-muted uppercase"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={form.name}
+                    onChange={(event) =>
+                      setForm({ ...form, name: event.target.value })
+                    }
+                    placeholder="Your name"
+                    className="mt-2 block w-full rounded-xl border border-hairline bg-surface px-4 py-3.5 text-sm text-ivory placeholder:text-muted/60 transition-colors duration-200 focus:border-ivory/50 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[11px] tracking-[0.1em] text-muted uppercase"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={form.email}
+                    onChange={(event) =>
+                      setForm({ ...form, email: event.target.value })
+                    }
+                    placeholder="your@email.com"
+                    className="mt-2 block w-full rounded-xl border border-hairline bg-surface px-4 py-3.5 text-sm text-ivory placeholder:text-muted/60 transition-colors duration-200 focus:border-ivory/50 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-[11px] tracking-[0.1em] text-muted uppercase"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={6}
+                  required
+                  value={form.message}
+                  onChange={(event) =>
+                    setForm({ ...form, message: event.target.value })
+                  }
+                  placeholder="Tell me about your role, team, or project..."
+                  className="mt-2 block min-h-[168px] w-full resize-y rounded-xl border border-hairline bg-surface px-4 py-3.5 text-sm text-ivory placeholder:text-muted/60 transition-colors duration-200 focus:border-ivory/50 focus:outline-none"
+                />
+              </div>
+
+              <div className="pt-2">
+                <Magnetic strength={8}>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-vermilion px-7 py-3.5 font-mono text-xs tracking-[0.12em] text-ivory uppercase transition-colors duration-200 hover:bg-ivory hover:text-obsidian disabled:cursor-wait disabled:opacity-60"
+                  >
+                    <span>{loading ? "SENDING…" : "SEND MESSAGE"}</span>
+                    <ArrowUpRight
+                      size={15}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </button>
+                </Magnetic>
+              </div>
+            </form>
+          </ScrollReveal>
+        </div>
+      </div>
     </main>
   );
 }

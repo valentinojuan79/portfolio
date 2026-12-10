@@ -103,6 +103,6 @@ export default function RevoFunPage() {
     details={projectDetails} links={[{ href: "https://revou-fsse-oct25.github.io/milestone-2-valentinojuan79/index.html", label: "Live Demo" }, { href: "https://github.com/Revou-FSSE-Oct25/milestone-2-valentinojuan79", label: "GitHub Repository" }]}
     hero={screenshots[0]} screenshots={screenshots} summary={summary}
     scope={[{ title: "Game implementation", items: achievements }]} stacks={[{ title: "Tech stack", items: techStack }]} methods={methods}
-    next={{ name: "Solvio", href: "/projects/solvio" }}
+    next={{ name: "Pola", href: "/projects/pola" }}
   />;
 }

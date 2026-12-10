@@ -129,6 +129,6 @@ export default function SolvioPage() {
     details={projectDetails} links={[{ href: "https://crack-fe-valentinojuan79.vercel.app/", label: "Live Demo" }, { href: "https://github.com/Revou-FSSE-Oct25/crack-fe-valentinojuan79", label: "GitHub Repository" }]}
     hero={{ src: "/projects/solvio/solvio.png", alt: "Solvio landing page", title: "Solvio / Home service platform" }} screenshots={screenshots} summary={summary}
     scope={[{ title: "Frontend scope", items: frontendAchievements }, { title: "Backend scope", items: backendAchievements }]} stacks={[{ title: "Tech stack", items: techStack }]} methods={methods}
-    next={{ name: "SHARK", href: "/projects/prd-implementation" }}
+    next={{ name: "RevoBank", href: "/projects/revobank" }}
   />;
 }

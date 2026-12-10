@@ -1,11 +1,34 @@
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import type { Metadata } from "next";
+import { Anton, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import CinemaPreloader from "@/components/CinemaPreloader";
+import Footer from "@/components/Footer";
+import MotionRoot from "@/components/MotionRoot";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Valentino Juan | Full-Stack Software Engineer",
-  description: "Projects website of Valentino Juan",
+  title: "VALENTINO JUAN — Full-Stack Software Engineer",
+  description:
+    "Cinema Obsidian portfolio of Valentino Juan — Full-Stack Software Engineer based in Yogyakarta, Indonesia.",
 };
 
 export default function RootLayout({
@@ -14,26 +37,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark h-full antialiased">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-full bg-background text-foreground">
-        <Navbar />
-
-        <div id="site-content" className="min-h-screen">
-          {children}
-          <Footer />
-        </div>
+    <html
+      lang="en"
+      className={`${anton.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full bg-obsidian font-sans text-ivory selection:bg-vermilion selection:text-ivory">
+        <MotionRoot>
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          <CinemaPreloader />
+          <Navbar />
+          <div id="site-content" className="flex min-h-screen flex-col">
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </div>
+        </MotionRoot>
       </body>
     </html>
   );

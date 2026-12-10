@@ -1,75 +1,262 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { SiExpress, SiJavascript, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiSupabase, SiTailwindcss, SiTypescript } from "react-icons/si";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import ExhibitionDeck from "./ExhibitionDeck";
+import {
+  CINEMA_EASE,
+  Magnetic,
+  MaskedLine,
+  ParallaxPortrait,
+  ScrollReveal,
+} from "./MotionPrimitives";
+import TechSandbox from "./TechSandbox";
+import { PROFILE } from "@/data/projects";
 
-const technologies = [
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "React", icon: SiReact },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "Node.js", icon: SiNodedotjs },
-  { name: "Express.js", icon: SiExpress },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Supabase", icon: SiSupabase },
-];
+function LiveWibClock() {
+  const [time, setTime] = useState("");
 
-const selectedProjects = [
-  { name: "MamaBear", slug: "mamabear", image: "/projects/mamabear/mamabear-products.png", alt: "MamaBear product highlights in the team demo", description: "RevoU × MamaBear / Frontend Developer", date: "August–October 2026" },
-  { name: "Shark", slug: "prd-implementation", image: "/projects/prd-implementation/prd-2.png", alt: "SHARK product review and rating interface", description: "Product Requirement Document Implementation", date: "August 2026" },
-  { name: "Solvio", slug: "solvio", image: "/home/solvio.webp", alt: "Solvio home service platform", description: "Booking, role-based dashboards & payments", date: "March 2026" },
-  { name: "RevoBank", slug: "revobank", image: "/projects/revobank/revobank.png", alt: "RevoBank banking API documentation", description: "Authentication, accounts & transfers", date: "February 2026" },
-  { name: "RevoShop", slug: "revoshop", image: "/home/revoshop.webp", alt: "RevoShop e-commerce homepage", description: "Authentication, cart state & checkout", date: "January 2026" },
-  { name: "RevoFun", slug: "revofun", image: "/projects/revofun/revofun.webp", alt: "RevoFun web game platform", description: "Three web games & persistent leaderboards", date: "December 2025" },
-];
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tick = () => setTime(`${formatter.format(new Date())} WIB`);
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
-function ProjectLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link href={href} className="studio-link">{children}<ArrowUpRight size={19} aria-hidden="true" /></Link>;
+  return <span className="tabular-nums">{time || "WIB"}</span>;
 }
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [heroScaleKey, setHeroScaleKey] = useState(0);
+
+  useEffect(() => {
+    const onPreloaderExit = () => setHeroScaleKey((k) => k + 1);
+    window.addEventListener("vj-preloader-exit", onPreloaderExit);
+    return () => window.removeEventListener("vj-preloader-exit", onPreloaderExit);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Scroll-linked zoom & rise on the featured portal viewport
+  const stageScale = useTransform(scrollYProgress, [0, 1], [0.94, 1.03]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -38]);
+
   return (
-    <div className="studio">
-      <section id="home" className="studio-hero" aria-labelledby="studio-name">
-        <div className="studio-wrap">
-          <div className="studio-topline"><span>Independent developer</span><span>Yogyakarta, Indonesia</span></div>
-          <div className="studio-hero-grid">
-            <div className="studio-hero-identity">
-              <h1 id="studio-name">Valentino<br /><span>Juan</span><span className="studio-name-dot" aria-hidden="true">.</span></h1>
-              <div className="studio-intro"><p>I’m Juan, a full-stack software engineer.<br />I build web interfaces and the systems behind them.</p><a href="#selected-work" className="studio-jump">Discover the work<ArrowDown size={19} aria-hidden="true" /></a></div>
+    <div className="bg-obsidian text-ivory">
+      {/* ================================================================
+          SECTION 01 // MONUMENTAL PORTAL HERO
+          ================================================================ */}
+      <section
+        ref={heroRef}
+        id="home"
+        aria-labelledby="portal-hero-title"
+        className="relative flex min-h-[100svh] flex-col justify-between bg-obsidian px-4 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-10 lg:px-10"
+      >
+        <motion.div
+          key={heroScaleKey}
+          initial={{ scale: 1.04, opacity: 0.92 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.85, ease: CINEMA_EASE }}
+          className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between will-change-transform"
+        >
+          {/* Edge-to-Edge Monumental Condensed Display Wordmark */}
+          <div className="pt-2 text-center sm:pt-4">
+            <h1
+              id="portal-hero-title"
+              className="w-full select-none font-display text-[clamp(4.2rem,15.5vw,17rem)] leading-[0.86] tracking-[-0.01em] text-ivory uppercase"
+            >
+              <MaskedLine delay={0.04}>VALENTINO JUAN</MaskedLine>
+            </h1>
+          </div>
+
+          {/* Centered Wide Featured Viewport Stage overlapping lower third of typography */}
+          <div className="relative z-10 mx-auto -mt-5 w-full max-w-[960px] sm:-mt-10 md:-mt-14 lg:-mt-20">
+            <motion.div
+              style={{ scale: stageScale, y: stageY }}
+              className="relative will-change-transform"
+            >
+              <Link
+                href="/projects/solvio"
+                data-cursor="case"
+                aria-label="Explore Solvio — Featured Full-Stack Platform"
+                className="group block overflow-hidden rounded-2xl border border-hairline-strong bg-[#141413] p-2.5 shadow-[0_36px_90px_-24px_rgba(0,0,0,0.85)] sm:p-4"
+              >
+                {/* Minimal browser/device top chrome strip */}
+                <div className="mb-2.5 flex items-center justify-between px-1 font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-vermilion" />
+                    <span>FEATURED // SOLVIO</span>
+                  </span>
+                  <span>FULL-STACK PLATFORM — 2026</span>
+                </div>
+
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-obsidian ring-1 ring-white/10">
+                  <Image
+                    src="/home/solvio.webp"
+                    alt="Solvio home service booking platform"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 94vw, 920px"
+                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.03]"
+                  />
+                </div>
+              </Link>
+
+              {/* Overlapping Bottom-Right Electric Vermilion Circular Magnetic CTA */}
+              <div className="absolute -right-2 -bottom-10 z-20 sm:-right-6 sm:-bottom-12 lg:-right-10 lg:-bottom-12">
+                <Magnetic strength={12}>
+                  <a
+                    href="#exhibition-deck"
+                    className="group flex h-[112px] w-[112px] flex-col items-center justify-center rounded-full bg-vermilion text-center font-mono text-[10px] font-medium leading-tight tracking-[0.12em] text-ivory uppercase shadow-[0_18px_46px_rgba(255,59,29,0.42)] transition-transform duration-200 hover:scale-[1.05] active:scale-[0.97] sm:h-[128px] sm:w-[128px] sm:text-[11px]"
+                  >
+                    <span>EXPLORE</span>
+                    <span>WORK</span>
+                    <ArrowDown
+                      size={13}
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                      className="mt-1 transition-transform duration-200 group-hover:translate-y-0.5"
+                    />
+                  </a>
+                </Magnetic>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Flanking Bottom Corners */}
+          <div className="mt-14 flex flex-wrap items-end justify-between gap-4 pt-6 font-mono text-[11px] tracking-[0.11em] text-muted uppercase sm:mt-16">
+            <div>
+              <p className="text-ivory">BASED IN / {PROFILE.location}</p>
+              <p className="mt-1 text-muted">
+                <LiveWibClock />
+              </p>
             </div>
-            <figure className="studio-hero-project">
-              <Link href="/projects/solvio" className="studio-hero-project-image" aria-label="Explore Solvio, a full-stack home service platform"><Image src="/home/solvio.webp" alt="Solvio home service platform landing page" width={1895} height={938} priority sizes="(max-width: 700px) 90vw, 38vw" /></Link>
-              <figcaption><div><span>Featured work / 01</span><p>Solvio</p></div><Link href="/projects/solvio" aria-label="View Solvio case study"><ArrowUpRight size={40} strokeWidth={1.5} aria-hidden="true" /></Link></figcaption>
-            </figure>
+
+            <a
+              href="#exhibition-deck"
+              className="group inline-flex items-center gap-2 text-ivory/80 transition-colors duration-200 hover:text-vermilion"
+            >
+              <span>SCROLL TO ENTER</span>
+              <ArrowDown
+                size={13}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-y-0.5"
+              />
+            </a>
           </div>
-          <div className="studio-hero-tech">
-            <p>Tech stack</p>
-            <ul aria-label="Technologies">{technologies.map(({ name, icon: Icon }) => <li key={name}><Icon size={18} aria-hidden="true" /><span>{name}</span></li>)}</ul>
-          </div>
-          <div className="studio-hero-footer"><p>Frontend focus. Full-stack perspective.</p><p><span className="studio-status-dot" aria-hidden="true" />Open to junior roles</p><ProjectLink href="/contact">Get in touch</ProjectLink></div>
-        </div>
+        </motion.div>
       </section>
 
-      <section id="selected-work" className="studio-work studio-wrap" aria-labelledby="studio-work-title">
-        <div className="studio-section-title"><h2 id="studio-work-title">Selected projects<span> / 01—06</span></h2><ProjectLink href="/projects">All projects</ProjectLink></div>
-        <div className="studio-archive studio-selected-list" aria-label="Selected projects">
-          {selectedProjects.map((project, index) => (
-            <Link key={project.slug} href={"/projects/" + project.slug} className="studio-archive-row">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <Image src={project.image} alt={project.alt} width={320} height={180} sizes="(max-width: 700px) 60px, 110px" />
-              <div><h3>{project.name}</h3><p>{project.description}</p></div>
-              <span className="studio-archive-date">{project.date}</span>
-              <ArrowUpRight size={28} aria-hidden="true" />
-            </Link>
-          ))}
+      {/* ================================================================
+          SECTION 02 // FULL-SCREEN STICKY STACKING EXHIBITION DECK (01–06)
+          ================================================================ */}
+      <ExhibitionDeck />
+
+      {/* ================================================================
+          SECTION 03 // INTERACTIVE DRAGGABLE TECH SANDBOX
+          ================================================================ */}
+      <TechSandbox />
+
+      {/* ================================================================
+          SECTION 04 // DRAMATIC THEME INVERSION — GALLERY IVORY ABOUT
+          ================================================================ */}
+      <section
+        aria-labelledby="ivory-about-heading"
+        className="bg-ivory py-24 text-ink sm:py-32 lg:py-40"
+      >
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left 5 Cols: Tall Portrait with Scroll Parallax & Clip-Path Wipe */}
+            <div className="lg:col-span-5">
+              <ParallaxPortrait
+                src="/about/about.png"
+                alt="Valentino Juan"
+                sizes="(max-width: 1024px) 92vw, 38vw"
+                lightSurface
+              />
+            </div>
+
+            {/* Right 7 Cols: Bold Condensed Statement + Max 2 Tight Paragraphs */}
+            <ScrollReveal className="lg:col-span-7">
+              <span className="font-mono text-[11px] tracking-[0.14em] text-vermilion uppercase">
+                ABOUT // YOGYAKARTA, ID
+              </span>
+
+              <h2
+                id="ivory-about-heading"
+                className="mt-4 font-display text-[clamp(2.75rem,6.5vw,5.75rem)] leading-[0.9] tracking-[0.01em] text-ink uppercase"
+              >
+                A NON-TECHNICAL START.
+                <br />
+                A CURIOSITY THAT STAYED.
+              </h2>
+
+              <div className="mt-8 max-w-xl space-y-5 text-base leading-[1.78] text-ink/75 sm:text-lg">
+                <p>
+                  I came to software engineering out of curiosity about how
+                  digital products are designed and engineered. Through RevoU
+                  and shipped full-stack projects, I learned to connect sharp
+                  interfaces with backend logic, relational databases, and
+                  production deployment.
+                </p>
+                <p>
+                  Today I focus on frontend craft with full-stack fluency—turning
+                  complex product requirements into clean, fast, maintainable
+                  web experiences.
+                </p>
+              </div>
+
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <Magnetic strength={7}>
+                  <Link
+                    href="/about"
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 font-mono text-xs tracking-[0.1em] text-ivory uppercase transition-colors duration-200 hover:bg-vermilion"
+                  >
+                    <span>MORE ABOUT ME</span>
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </Link>
+                </Magnetic>
+
+                <Magnetic strength={7}>
+                  <a
+                    href={PROFILE.cvPath}
+                    download
+                    className="group inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-mono text-xs tracking-[0.1em] text-ink uppercase transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-ivory"
+                  >
+                    <span>DOWNLOAD CV</span>
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                </Magnetic>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
-
-      <section className="studio-personal" aria-labelledby="studio-about-title"><div className="studio-wrap studio-personal-grid"><div className="studio-personal-label"><span>The person behind the work</span><figure><Image src="/about/about.png" alt="Valentino Juan" width={300} height={360} sizes="(max-width: 700px) 120px, 180px" /></figure><p>Valentino Juan<br />Yogyakarta, Indonesia</p></div><div><h2 id="studio-about-title">A non-technical start.<br /><em>A curiosity that stayed.</em></h2><p className="studio-body">I came to software engineering through curiosity about how digital products are built. Through RevoU, I learned to connect interfaces, backend logic, databases, and deployment. I’m continuing that work through web projects, with a focus on frontend development.</p><div className="studio-personal-links"><ProjectLink href="/about">More about me</ProjectLink><a href="/cv/Valentino-Juan-CV.pdf" download className="studio-link">Download CV<ArrowDown size={19} aria-hidden="true" /></a></div><details className="studio-record"><summary>Tools &amp; the record<span aria-hidden="true">+</span></summary><p>{technologies.map(technology => technology.name).join(" / ")}</p><ul><li>1+ years building software</li><li>4+ projects shipped end to end</li><li>50+ features designed and built</li></ul></details></div></div></section>
-
-      <section className="studio-contact" aria-labelledby="studio-contact-title"><div className="studio-wrap"><div className="studio-contact-top"><p>Have a role or a project in mind?</p><span>Junior roles / Collaborations / Web projects</span></div><h2 id="studio-contact-title"><Link href="/contact">Let’s talk<ArrowUpRight aria-hidden="true" strokeWidth={1.3} /></Link></h2><div className="studio-contact-bottom"><a href="mailto:valentinojuan46@gmail.com">valentinojuan46@gmail.com</a><div><ProjectLink href="/contact">Send a message</ProjectLink><a href="https://github.com/valentinojuan79" target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={16} aria-hidden="true" /></a><a href="https://www.linkedin.com/in/valentinojuan/" target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight size={16} aria-hidden="true" /></a></div></div></div></section>
     </div>
   );
 }
