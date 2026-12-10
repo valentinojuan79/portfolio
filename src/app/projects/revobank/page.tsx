@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
+
+export const metadata: Metadata = {
+  title: "RevoBank",
+  description:
+    "Modular banking REST API built with NestJS, Prisma, and PostgreSQL for JWT authentication, account lifecycle operations, and atomic transfers.",
+  alternates: {
+    canonical: "/projects/revobank",
+  },
+  openGraph: {
+    title: "RevoBank — Valentino Juan",
+    description:
+      "Modular banking REST API built with NestJS, Prisma, and PostgreSQL for JWT authentication, account lifecycle operations, and atomic transfers.",
+    url: "/projects/revobank",
+  },
+};
 
 import { SiPostman, SiNestjs, SiPostgresql, SiPrisma, SiSwagger, SiTypescript } from "react-icons/si";
 

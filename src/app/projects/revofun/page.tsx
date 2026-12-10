@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
+
+export const metadata: Metadata = {
+  title: "RevoFun",
+  description:
+    "Multi-page browser gaming studio featuring Number Guessing, Rock Paper Scissors, and Speed Clicker with persistent LocalStorage leaderboards.",
+  alternates: {
+    canonical: "/projects/revofun",
+  },
+  openGraph: {
+    title: "RevoFun — Valentino Juan",
+    description:
+      "Multi-page browser gaming studio featuring Number Guessing, Rock Paper Scissors, and Speed Clicker with persistent LocalStorage leaderboards.",
+    url: "/projects/revofun",
+  },
+};
 
 import { SiCss, SiHtml5, SiJavascript, SiTailwindcss } from "react-icons/si";
 import { CheckCircle2, Gamepad2, Layers, Target } from "lucide-react";

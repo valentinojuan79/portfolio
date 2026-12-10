@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
+
+export const metadata: Metadata = {
+  title: "Shark — PRD Implementation",
+  description:
+    "10-person RevoU bootcamp capstone translating a Product Requirement Document into a Product Review & Rating System inside an Nx monorepo.",
+  alternates: {
+    canonical: "/projects/prd-implementation",
+  },
+  openGraph: {
+    title: "Shark — PRD Implementation — Valentino Juan",
+    description:
+      "10-person RevoU bootcamp capstone translating a Product Requirement Document into a Product Review & Rating System inside an Nx monorepo.",
+    url: "/projects/prd-implementation",
+  },
+};
 
 import { SiNestjs, SiNextdotjs, SiPostgresql, SiPrisma, SiReact, SiTypescript } from "react-icons/si";
 

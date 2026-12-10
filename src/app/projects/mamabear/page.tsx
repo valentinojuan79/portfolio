@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
 
 export const metadata: Metadata = {
-  title: "MamaBear — Valentino Juan",
-  description: "Completed RevoU × MamaBear e-commerce project, August–October 2026. Frontend development, chat-assisted product discovery, checkout, and administration.",
+  title: "MamaBear",
+  description:
+    "Completed RevoU × MamaBear e-commerce storefront with chat-assisted product discovery, checkout flows, PDF invoices, and store administration.",
+  alternates: {
+    canonical: "/projects/mamabear",
+  },
+  openGraph: {
+    title: "MamaBear — Valentino Juan",
+    description:
+      "Completed RevoU × MamaBear e-commerce storefront with chat-assisted product discovery, checkout flows, PDF invoices, and store administration.",
+    url: "/projects/mamabear",
+  },
 };
 
 const screenshots = [

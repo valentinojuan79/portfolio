@@ -82,19 +82,23 @@ export default function ContactPage() {
 
   return (
     <main id="main-content" className="bg-obsidian text-ivory">
-      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-24 sm:px-8 sm:pt-32 lg:px-10 lg:pt-36 lg:pb-32">
+      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-24 sm:px-8 sm:pt-32 md:pt-36 lg:px-10 lg:pb-32">
         {/* Header */}
         <header className="flex flex-col items-start justify-between gap-8 border-b border-hairline pb-14 lg:flex-row lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-              <span
-                className="pulse-dot inline-block h-2 w-2 rounded-full bg-vermilion"
-                aria-hidden="true"
-              />
-              <span>{PROFILE.status}</span>
+            <div className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] uppercase">
+              <span className="text-vermilion">CONTACT</span>
+              <span className="text-muted/60">·</span>
+              <span className="inline-flex items-center gap-2 text-muted">
+                <span
+                  className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-vermilion"
+                  aria-hidden="true"
+                />
+                <span>{PROFILE.status}</span>
+              </span>
             </div>
 
-            <h1 className="mt-4 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.85] tracking-[0.01em] text-ivory uppercase">
+            <h1 className="mt-4 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.96] tracking-[0.01em] text-ivory uppercase">
               <MaskedLine>LET&apos;S TALK</MaskedLine>
             </h1>
           </div>
@@ -106,8 +110,8 @@ export default function ContactPage() {
         <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <ScrollReveal className="lg:col-span-5">
             <p className="text-base leading-[1.78] text-muted sm:text-lg">
-              I&apos;m open to junior software engineering roles, collaboration
-              opportunities, and meaningful web development projects.
+              Looking for a developer, have a project in mind, or just want to
+              connect? Send a note below or email me directly.
             </p>
 
             <dl className="mt-10 divide-y divide-hairline border-y border-hairline">

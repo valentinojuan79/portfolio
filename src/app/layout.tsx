@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import CinemaPreloader from "@/components/CinemaPreloader";
 import Footer from "@/components/Footer";
@@ -25,10 +25,55 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://valentinojuan.my.id";
+const SITE_TITLE = "Valentino Juan — Full-Stack Software Engineer";
+const SITE_DESCRIPTION =
+  "Full-stack software engineer based in Yogyakarta, Indonesia. Building fast, sharp web apps with Next.js, TypeScript, React, and Node.js.";
+
 export const metadata: Metadata = {
-  title: "VALENTINO JUAN — Full-Stack Software Engineer",
-  description:
-    "Cinema Obsidian portfolio of Valentino Juan — Full-Stack Software Engineer based in Yogyakarta, Indonesia.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s — Valentino Juan",
+  },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: "Valentino Juan", url: SITE_URL }],
+  creator: "Valentino Juan",
+  keywords: [
+    "Full-Stack Software Engineer",
+    "Frontend Engineer",
+    "Next.js",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Valentino Juan",
+    "Portfolio",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Valentino Juan",
+    locale: "en_US",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({

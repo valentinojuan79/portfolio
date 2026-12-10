@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
+
+export const metadata: Metadata = {
+  title: "Solvio",
+  description:
+    "Full-stack home service booking platform with customer, technician, and admin dashboards plus Midtrans payment integration.",
+  alternates: {
+    canonical: "/projects/solvio",
+  },
+  openGraph: {
+    title: "Solvio — Valentino Juan",
+    description:
+      "Full-stack home service booking platform with customer, technician, and admin dashboards plus Midtrans payment integration.",
+    url: "/projects/solvio",
+  },
+};
 
 import { SiNestjs, SiNextdotjs, SiPostman, SiPostgresql, SiPrisma, SiReact, SiSwagger, SiTailwindcss, SiTypescript } from "react-icons/si";
 import { CheckCircle2, CreditCard, Layers, Target, Wrench } from "lucide-react";

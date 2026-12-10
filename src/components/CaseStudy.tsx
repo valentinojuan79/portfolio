@@ -37,7 +37,7 @@ const STAGE_TONES = [
 export default function CaseStudy(props: CaseStudyProps) {
   return (
     <main id="main-content" className="bg-obsidian text-ivory">
-      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-20 sm:px-8 sm:pt-32 lg:px-10 lg:pt-36">
+      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-20 sm:px-8 sm:pt-32 md:pt-36 lg:px-10">
         {/* Back Link */}
         <Link
           href="/projects"
@@ -62,8 +62,8 @@ export default function CaseStudy(props: CaseStudyProps) {
             <h1
               className={`font-display tracking-[0.01em] text-ivory uppercase lg:col-span-7 ${
                 props.name.length > 24
-                  ? "text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[0.94]"
-                  : "text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.86]"
+                  ? "text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[0.98]"
+                  : "text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.96]"
               }`}
             >
               <MaskedLine>{props.name}</MaskedLine>
@@ -389,7 +389,7 @@ export default function CaseStudy(props: CaseStudyProps) {
             data-cursor="case"
             className="group mt-4 flex items-center justify-between gap-6 py-4"
           >
-            <span className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.88] tracking-[0.01em] text-ivory uppercase transition-transform duration-300 group-hover:translate-x-2">
+            <span className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.96] tracking-[0.01em] text-ivory uppercase transition-transform duration-300 group-hover:translate-x-2">
               {props.next.name}
             </span>
             <ArrowUpRight

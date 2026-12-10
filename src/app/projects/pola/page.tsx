@@ -2,9 +2,18 @@ import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
 
 export const metadata: Metadata = {
-  title: "Pola — Valentino Juan",
+  title: "Pola",
   description:
-    "Pola is an installable mobile-first PWA offering 6 daily logic puzzles built with deterministic procedural generation, Canvas 2D share cards, and Supabase leaderboards.",
+    "Installable mobile-first PWA offering 6 daily deterministic logic puzzles, Canvas 2D share cards, and Supabase global leaderboards.",
+  alternates: {
+    canonical: "/projects/pola",
+  },
+  openGraph: {
+    title: "Pola — Valentino Juan",
+    description:
+      "Installable mobile-first PWA offering 6 daily deterministic logic puzzles, Canvas 2D share cards, and Supabase global leaderboards.",
+    url: "/projects/pola",
+  },
 };
 
 const screenshots = [

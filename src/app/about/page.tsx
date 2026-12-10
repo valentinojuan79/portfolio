@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ImagePreview from "@/components/ImagePreview";
@@ -9,15 +10,32 @@ import {
 } from "@/components/MotionPrimitives";
 import { PROFILE } from "@/data/projects";
 
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Background, engineering journey, and RevoU Full Stack Software Engineering credentials of Valentino Juan in Yogyakarta, Indonesia.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About — Valentino Juan",
+    description:
+      "Background, engineering journey, and RevoU Full Stack Software Engineering credentials of Valentino Juan in Yogyakarta, Indonesia.",
+    url: "/about",
+  },
+};
+
 const timeline = [
   {
     year: "JUN 2026 — PRESENT",
+    active: true,
     title: "Building Web Projects",
     description:
       "Shipping production web applications with Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, and Supabase.",
   },
   {
     year: "OCT 2025 — JUN 2026",
+    active: false,
     title: "RevoU Full Stack Software Engineering Bootcamp",
     description:
       "Completed an intensive full-stack engineering curriculum spanning frontend architecture, backend APIs, relational databases, and deployment.",
@@ -46,11 +64,11 @@ export default function AboutPage() {
   return (
     <main id="main-content" className="bg-obsidian text-ivory">
       {/* Dark Header */}
-      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-16 sm:px-8 sm:pt-32 lg:px-10 lg:pt-36">
+      <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-10 sm:px-8 sm:pt-32 md:pt-36 md:pb-16 lg:px-10">
         <span className="font-mono text-[11px] tracking-[0.14em] text-vermilion uppercase">
-          ABOUT // YOGYAKARTA, ID
+          ABOUT ME
         </span>
-        <h1 className="mt-4 font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.86] tracking-[0.01em] text-ivory uppercase">
+        <h1 className="mt-4 space-y-1.5 font-display text-[clamp(3.15rem,9vw,8.5rem)] leading-[0.95] tracking-[0.01em] text-ivory uppercase">
           <MaskedLine delay={0.04}>A NON-TECHNICAL START.</MaskedLine>
           <MaskedLine delay={0.12}>A CURIOSITY THAT STAYED.</MaskedLine>
         </h1>
@@ -59,16 +77,17 @@ export default function AboutPage() {
       {/* Gallery Ivory Editorial Bio Section */}
       <section
         aria-labelledby="about-name"
-        className="bg-ivory py-20 text-ink sm:py-28"
+        className="bg-ivory py-12 text-ink md:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-start gap-7 md:gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <ParallaxPortrait
                 src="/about/about.png"
+                bwSrc="/about/about-bw.png"
                 alt="Valentino Juan"
                 priority
-                sizes="(max-width: 1024px) 92vw, 38vw"
+                sizes="(max-width: 768px) 58vw, 38vw"
                 lightSurface
               />
             </div>
@@ -79,24 +98,25 @@ export default function AboutPage() {
               </p>
               <h2
                 id="about-name"
-                className="mt-3 font-display text-5xl leading-none tracking-[0.01em] text-ink uppercase sm:text-6xl"
+                className="mt-2.5 font-display text-5xl leading-[0.95] tracking-[0.01em] text-ink uppercase sm:text-6xl md:mt-3"
               >
                 VALENTINO JUAN
               </h2>
 
               <div className="mt-6 max-w-xl space-y-5 text-base leading-[1.8] text-ink/75 sm:text-lg">
                 <p>
-                  Junior Software Engineer passionate about building responsive
-                  interfaces, scalable solutions, and user-focused products.
-                  Starting from a non-technical background, curiosity about how
-                  digital products are built brought me into software
+                  I started from a non-technical background, driven by simple
+                  curiosity about how digital products actually work behind the
+                  screen. That curiosity stuck, and it led me into software
                   engineering.
                 </p>
                 <p>
-                  Through RevoU Full Stack Software Engineering, I learned to
-                  take web applications from UI architecture and component
-                  systems to backend logic, database modeling, and
-                  deployment—keeping code clean enough to maintain.
+                  Through RevoU Full Stack Software Engineering and shipping my
+                  own projects, I learned how to take web apps from UI layout
+                  and state management down to backend APIs, database modeling,
+                  and deployment. Today I focus mostly on frontend while staying
+                  comfortable across the whole stack — turning real product
+                  needs into clean, reliable web apps.
                 </p>
               </div>
 
@@ -149,27 +169,35 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <span className="font-mono text-[11px] tracking-[0.14em] text-vermilion uppercase">
-                TIMELINE
+                BACKGROUND
               </span>
               <h2 className="mt-2 font-display text-5xl leading-none tracking-[0.01em] text-ivory uppercase">
-                THE JOURNEY
+                SO FAR
               </h2>
             </div>
 
-            <div className="divide-y divide-hairline border-t border-hairline lg:col-span-8 lg:border-t-0">
+            <div className="border-t border-white/10 lg:col-span-8">
               {timeline.map((item) => (
                 <article
                   key={item.title}
-                  className="grid grid-cols-1 gap-3 py-7 first:pt-0 sm:grid-cols-12 sm:gap-6"
+                  className="grid grid-cols-1 border-b border-white/10 py-7 sm:grid-cols-12 sm:gap-6 md:py-9"
                 >
-                  <p className="font-mono text-xs tracking-[0.08em] text-muted sm:col-span-4">
-                    {item.year}
+                  <p className="mb-2 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-muted sm:col-span-4 sm:mb-0 sm:self-start sm:pt-1">
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
+                        item.active
+                          ? "pulse-dot bg-vermilion"
+                          : "bg-white/30"
+                      }`}
+                    />
+                    <span>{item.year}</span>
                   </p>
                   <div className="sm:col-span-8">
-                    <h3 className="text-xl font-medium tracking-[-0.02em] text-ivory">
+                    <h3 className="mb-2.5 text-xl font-medium tracking-[-0.02em] text-ivory">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-[1.75] text-muted">
+                    <p className="mb-0 text-sm leading-relaxed text-white/65">
                       {item.description}
                     </p>
                   </div>

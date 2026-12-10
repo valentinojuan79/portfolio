@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import CaseStudy from "@/components/CaseStudy";
+
+export const metadata: Metadata = {
+  title: "RevoShop",
+  description:
+    "Responsive Next.js e-commerce storefront with middleware auth, role-based route protection, persistent Zustand cart state, and admin CRUD.",
+  alternates: {
+    canonical: "/projects/revoshop",
+  },
+  openGraph: {
+    title: "RevoShop — Valentino Juan",
+    description:
+      "Responsive Next.js e-commerce storefront with middleware auth, role-based route protection, persistent Zustand cart state, and admin CRUD.",
+    url: "/projects/revoshop",
+  },
+};
 
 import { SiJest, SiNextdotjs, SiReact, SiTailwindcss, SiTypescript } from "react-icons/si";
 
